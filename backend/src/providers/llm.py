@@ -21,7 +21,6 @@ _ENV_CANDIDATES = [
 ]
 
 _dotenv_loaded: bool = False
-print(_dotenv_loaded)
 
 def _load_env_file(path: Path) -> None:
     if load_dotenv is not None:
@@ -38,7 +37,6 @@ def _load_env_file(path: Path) -> None:
 
 def ensure_dotenv() -> None:
     global _dotenv_loaded
-    print("in fuc -> ", _dotenv_loaded)
     if _dotenv_loaded:
         return
     for candidate in _ENV_CANDIDATES:

@@ -5,6 +5,7 @@ description = "Add your description here"
 requires-python = ">=3.12"
 dependencies = [
     "akshare>=1.18.60",
+    "baostock>=0.9.1",
     "ccxt>=4.5.52",
     "ddgs>=9.14.2",
     "duckdb>=1.5.2",
@@ -21,12 +22,16 @@ dependencies = [
     "numpy>=2.4.4",
     "openpyxl>=3.1.5",
     "pandas>=3.0.2",
+    "passlib[bcrypt]>=1.7.4",
     "pillow>=12.2.0",
     "pydantic>=2.13.3",
     "pyharmonics>=1.5.3",
     "pypdfium2>=5.8.0",
+    "pytest>=9.0.3",
+    "pytest-mock>=3.15.1",
     "python-docx>=1.2.0",
     "python-dotenv>=1.2.2",
+    "python-jose[cryptography]>=3.5.0",
     "python-multipart>=0.0.27",
     "python-pptx>=1.0.2",
     "pyyaml>=6.0.3",
@@ -41,3 +46,7 @@ dependencies = [
     "weasyprint>=68.1",
     "yfinance>=1.3.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -12,7 +12,6 @@ config = get_settings()
 def check_llm_provider() -> CheckResult:
     ensure_dotenv()
     provider = os.getenv("LANGCHAIN_PROVIDER", "").strip()
-    print("has somethings -> " , config.langchain_provider)
     model = os.getenv("LANGCHAIN_MODEL_NAME", "").strip()
     if not provider:
         return CheckResult(
