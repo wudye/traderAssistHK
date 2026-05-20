@@ -13,6 +13,7 @@ from src.preflight import run_preflight
 from utils.config import get_settings
 
 from utils import setup_middlewares
+from src.routers.apis_router import apis
 
 
 
@@ -79,78 +80,7 @@ setup_middlewares(app)
     app.include_router(swarmApi)
 """
 
-
+app.include_router(apis)
 @app.get("/")
 async def testa():
     return  "this is test case!"
-# ============================================================================
-# Main Entry Point
-# ============================================================================
-
-def serve_main(argv: list[str] | None = None) -> int:
-    """Start the API server from CLI-style arguments."""
-    import argparse
-    import subprocess
-    import uvicorn
-    from fastapi.staticfiles import StaticFiles
-    from starlette.exceptions import HTTPException as StarletteHTTPException
-
-    class SPAStaticFiles(StaticFiles):
-        """Serve index.html for browser refreshes on client-side routes."""
-
-        async def get_response(self, path: str, scope: Dict[str, Any]):
-            try:
-                return await super().get_response(path, scope)
-            except StarletteHTTPException as exc:
-                if exc.status_code != status.HTTP_404_NOT_FOUND:
-                    raise
-                return await super().get_response("index.html", scope)
-
-    parser = argparse.ArgumentParser(description="Vibe-Trading Server")
-    parser.add_argument("--port", type=int, default=8000, help="Listen port (default 8000)")
-    parser.add_argument("--host", default="0.0.0.0", help="Bind address")
-    parser.add_argument("--dev", action="store_true", help="Dev mode: spawn Vite on :5173")
-    try:
-        args = parser.parse_args(argv)
-    except SystemExit as exc:
-        return int(exc.code) if isinstance(exc.code, int) else 2
-
-    frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
-    frontend_root = Path(__file__).resolve().parent.parent / "frontend"
-
-    vite_proc = None
-    if args.dev and frontend_root.exists():
-        print("[dev] Starting Vite dev server on :5173 ...")
-        vite_proc = subprocess.Popen(
-            ["npx", "vite", "--host", "0.0.0.0"],
-            cwd=str(frontend_root),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        print(f"[dev] Vite PID={vite_proc.pid}")
-        print("[dev] Frontend: http://localhost:5173")
-        print(f"[dev] API: http://localhost:{args.port}")
-    elif frontend_dist.exists():
-        if not any(route.path == "/" for route in app.routes):
-            app.mount("/", SPAStaticFiles(directory=str(frontend_dist), html=True), name="frontend")
-        print(f"[prod] Frontend served from {frontend_dist}")
-    else:
-        print(f"[warn] No frontend build found at {frontend_dist}")
-        print("[warn] Run: cd frontend && npm run build")
-
-    print("=" * 50)
-    print("  Vibe-Trading Server")
-    print(f"  http://127.0.0.1:{args.port}")
-    print("=" * 50)
-
-    try:
-        uvicorn.run(app, host=args.host, port=args.port, log_level="info")
-    finally:
-        if vite_proc:
-            vite_proc.terminate()
-            print("[dev] Vite stopped")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(serve_main())
