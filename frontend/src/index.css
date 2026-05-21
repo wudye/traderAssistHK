@@ -1,111 +1,140 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ─── 颜色/字体/圆角等设计令牌 ─── */
+/*
+Tailwind 默认                   你定义的
+───────────────                ──────────────
+bg-blue-500                    bg-primary          ← 新增语义色
+bg-gray-100                    bg-background        ← 新增语义色
+bg-gray-900                    bg-foreground        ← 新增语义色
+font-sans (系统默认)            font-sans (Inter)    ← 覆盖
+rounded-lg (8px)               rounded-lg (0.5rem)  ← 覆盖（值相同）
+
+ */
+@theme {
+  --font-sans: "Inter", "system-ui", sans-serif;
+  --font-mono: "JetBrains Mono", "ui-monospace", monospace;
+
+  --color-border: hsl(var(--border));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-danger: hsl(var(--danger));
+  --color-warning: hsl(var(--warning));
+  --color-info: hsl(var(--info));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+/* ─── CSS 变量定义（含明暗双主题） ─── */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Light mode surfaces */
+  --background: 220 20% 98%;
+  --foreground: 220 20% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 20% 10%;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Brand accent */
+  --primary: 27 90% 52%;
+  --primary-foreground: 0 0% 100%;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --muted: 220 14% 92%;
+  --muted-foreground: 220 14% 46%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 14% 87%;
+  --radius: 0.5rem;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Semantic colors */
+  --success: 142 71% 45%;
+  --danger: 0 84% 60%;
+  --warning: 38 92% 50%;
+  --info: 217 91% 60%;
+
+  /* Chart tokens */
+  --chart-grid: 220 14% 90%;
+  --chart-text: 220 14% 46%;
+  --chart-axis: 220 14% 80%;
+  --chart-compare-a: #3b82f6;
+  --chart-compare-b: #f59e0b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+.dark {
+  /* Dark mode: 4-level surface system */
+  --background: 220 20% 5%;       /* bg-base */
+  --foreground: 220 10% 92%;
+  --card: 220 20% 8%;             /* surface-1 */
+  --card-foreground: 220 10% 92%;
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --primary: 27 90% 52%;
+  --primary-foreground: 0 0% 100%;
+
+  --muted: 220 20% 13%;           /* surface-2 */
+  --muted-foreground: 220 10% 55%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 20% 18%;          /* surface-3 */
+
+  /* Semantic colors */
+  --success: 142 71% 45%;
+  --danger: 0 62% 50%;
+  --warning: 38 92% 50%;
+  --info: 217 91% 60%;
+
+  /* Chart tokens */
+  --chart-grid: 220 20% 12%;
+  --chart-text: 220 10% 42%;
+  --chart-axis: 220 22% 22%;
+  --chart-compare-a: #60a5fa;
+  --chart-compare-b: #fbbf24;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ─── 全局基础样式 ─── */
+* {
+  border-color: hsl(var(--border));
 }
 
 body {
-  margin: 0;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* ─── Prose 表格增强 ─── */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.prose th,
+.prose td {
+  border: 1px solid hsl(var(--border));
+}
+.prose tbody tr:nth-child(even) {
+  background: hsl(var(--muted) / 0.3);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* ─── 滚动条样式 ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+::-webkit-scrollbar-track {
+  background: transparent;
 }
-p {
-  margin: 0;
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
 }
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
 }

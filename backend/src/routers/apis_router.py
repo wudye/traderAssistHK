@@ -64,3 +64,11 @@ async def api_info():
         "docs": "/docs",
         "health": "/health",
     }
+
+@apis.get("/temptest")
+async def temp_test():
+    return {
+        "message": "Hello from FastAPI backend!",
+        "status": "ok",
+        "timestamp": datetime.now().isoformat(),
+    }
